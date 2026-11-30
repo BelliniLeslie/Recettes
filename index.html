@@ -4,33 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes Recettes Éco & Courses</title>
-    <!-- Tailwind CSS pour un design fluide et adaptatif mobile / ordinateur -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Police Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         cream: '#FAF8F5',
-                        sage: {
-                            50: '#F2F6F3',
-                            100: '#E1ECE4',
-                            200: '#C3D9CA',
-                            500: '#4A7C59',
-                            600: '#3B6347',
-                            700: '#2E4D37',
-                        },
-                        terracotta: {
-                            50: '#FDF4F2',
-                            100: '#FBE5E0',
-                            500: '#D96B52',
-                            600: '#C0563E',
-                        },
+                        sage: { 50: '#F2F6F3', 100: '#E1ECE4', 200: '#C3D9CA', 500: '#4A7C59', 600: '#3B6347', 700: '#2E4D37' },
+                        terracotta: { 50: '#FDF4F2', 100: '#FBE5E0', 500: '#D96B52', 600: '#C0563E' },
                         charcoal: '#2D3134'
                     }
                 }
@@ -44,26 +28,21 @@
     <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-xs">
         <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center text-xl shadow-xs shrink-0">
-                    🥗
-                </div>
+                <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center text-xl shadow-xs shrink-0">🥗</div>
                 <div>
                     <h1 class="font-bold text-lg sm:text-xl text-charcoal leading-tight">Mes Recettes Éco & Courses</h1>
-                    <p class="text-xs text-stone-500">Carnet testé • Multi-magasins • Menu équilibré • Budget maîtrisé</p>
+                    <p class="text-xs text-stone-500">Carnet testé • Multi-magasins • Calendrier • Budget maîtrisé</p>
                 </div>
             </div>
 
-            <!-- Actions Magasins & Sauvegarde JSON -->
             <div class="flex flex-wrap items-center gap-2">
                 <button onclick="openStoresModal()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 rounded-lg transition cursor-pointer">
                     <span>🏪</span> Magasins (<span id="headerStoreCount">6</span>)
                 </button>
-                <button onclick="exportData()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-sage-50 text-sage-700 hover:bg-sage-100 border border-sage-200 rounded-lg transition cursor-pointer" title="Télécharger une copie de sécurité (.json)">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <button onclick="exportData()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-sage-50 text-sage-700 hover:bg-sage-100 border border-sage-200 rounded-lg transition cursor-pointer">
                     Exporter (.json)
                 </button>
-                <label class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-200 rounded-lg transition cursor-pointer" title="Restaurer une sauvegarde (.json)">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <label class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-200 rounded-lg transition cursor-pointer">
                     Importer (.json)
                     <input type="file" id="importInput" accept=".json" class="hidden" onchange="importData(event)">
                 </label>
@@ -76,6 +55,13 @@
                 <span>📖</span> Mes Recettes
                 <span id="badge-recipes" class="bg-sage-100 text-sage-700 text-xs px-2 py-0.5 rounded-full">0</span>
             </button>
+
+            <!-- [AJOUTÉ] ONGLET CALENDRIER SEMAINE -->
+            <button id="tab-calendar" onclick="switchTab('calendar')" class="flex-1 sm:flex-none px-4 py-3 text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-charcoal flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer">
+                <span>📅</span> Calendrier Semaine
+                <span id="badge-calendar" class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+
             <button id="tab-menu" onclick="switchTab('menu')" class="flex-1 sm:flex-none px-4 py-3 text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-charcoal flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer">
                 <span>🗓️</span> Menu & Équilibre
                 <span id="badge-menu" class="bg-stone-100 text-stone-600 text-xs px-2 py-0.5 rounded-full">0</span>
@@ -87,32 +73,27 @@
         </nav>
     </header>
 
-    <!-- NOTIFICATION TOAST -->
     <div id="toast" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-80 bg-charcoal text-white px-4 py-3 rounded-xl shadow-lg transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 text-sm">
         <span id="toast-icon">✅</span>
         <span id="toast-message">Action effectuée</span>
     </div>
 
-    <!-- CONTENU PRINCIPAL -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
-        <!-- ========================================================== -->
-        <!-- ONGLET 1 : MES RECETTES                                     -->
-        <!-- ========================================================== -->
+        <!-- ONGLET 1 : MES RECETTES -->
         <section id="view-recipes" class="space-y-6">
             <div class="bg-white p-4 rounded-2xl shadow-xs border border-stone-200/80 space-y-4">
                 <div class="flex flex-col sm:flex-row gap-3 justify-between">
                     <div class="relative flex-1">
                         <span class="absolute inset-y-0 left-3 flex items-center text-stone-400">🔍</span>
-                        <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="Chercher une recette ou un ingrédient (ex: Speisequark, wraps, riz)..." class="w-full pl-10 pr-4 py-2.5 bg-cream border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                        <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="Chercher une recette ou un ingrédient..." class="w-full pl-10 pr-4 py-2.5 bg-cream border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
                     </div>
                     <button onclick="openRecipeModal()" class="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
                         <span class="text-lg leading-none">+</span> Ajouter une recette
                     </button>
                 </div>
 
-                <!-- Filtres par catégorie -->
-                <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-semibold text-stone-400 mr-1">Catégorie :</span>
                     <button onclick="setCategoryFilter('Toutes')" class="cat-pill px-3 py-1 rounded-full text-xs font-semibold bg-sage-500 text-white transition cursor-pointer">Toutes</button>
                     <button onclick="setCategoryFilter('Petit-déj')" class="cat-pill px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition cursor-pointer">🌅 Petit-déj</button>
@@ -120,16 +101,10 @@
                     <button onclick="setCategoryFilter('Dessert')" class="cat-pill px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition cursor-pointer">🍨 Dessert</button>
                 </div>
 
-                <!-- Filtres par magasin -->
-                <div id="recipeStoreFilters" class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100">
-                    <!-- Généré dynamiquement selon les magasins enregistrés -->
-                </div>
+                <div id="recipeStoreFilters" class="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100"></div>
             </div>
 
-            <!-- Grille des recettes -->
-            <div id="recipesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Généré en JS -->
-            </div>
+            <div id="recipesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </section>
 
         <!-- [AJOUTÉ] ONGLET CALENDRIER DES REPAS DE LA SEMAINE -->
@@ -152,21 +127,17 @@
             <div id="weekCalendarGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <section id="view-menu" class="hidden space-y-6">
-
-        <!-- ========================================================== -->
-        <!-- ONGLET 2 : MENU & ÉQUILIBRE                                  -->
-        <!-- ========================================================== -->
+        <!-- ONGLET MENU & ÉQUILIBRE -->
         <section id="view-menu" class="hidden space-y-6">
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-stone-200/80 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-lg font-bold text-charcoal">Planificateur de la semaine</h2>
-                        <p class="text-sm text-stone-500">Coche des recettes dans le catalogue ci-dessous, ajuste les portions ou génère un menu varié.</p>
+                        <h2 class="text-lg font-bold text-charcoal">Planificateur rapide</h2>
+                        <p class="text-sm text-stone-500">Coche des recettes ou génère un menu équilibré.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="generateBalancedWeek()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-xs transition flex items-center gap-2 cursor-pointer">
-                            <span>✨</span> Générer un menu équilibré
+                        <button onclick="generateBalancedWeek()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-xs transition cursor-pointer">
+                            ✨ Générer un menu équilibré
                         </button>
                         <button onclick="clearMenu()" class="px-3.5 py-2.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition cursor-pointer">
                             Tout décocher
@@ -174,63 +145,41 @@
                     </div>
                 </div>
 
-                <!-- Bilan Équilibre & Budget -->
                 <div class="bg-sage-50 border border-sage-200/80 rounded-xl p-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Bilan équilibre de ta sélection</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Bilan équilibre</span>
                         <span id="menuBudgetPreview" class="text-sm font-bold text-sage-700">Budget total estimé : 0,00 €</span>
                     </div>
                     <div class="grid grid-cols-3 gap-3 text-center">
-                        <div id="balance-proteines" class="bg-white p-2.5 rounded-xl border border-stone-200 transition">
+                        <div id="balance-proteines" class="bg-white p-2.5 rounded-xl border border-stone-200">
                             <div class="text-lg">🥩</div>
                             <div class="text-xs font-semibold mt-0.5">Protéines</div>
                             <div class="text-[11px] text-stone-500 status-text">0 recette</div>
                         </div>
-                        <div id="balance-legumes" class="bg-white p-2.5 rounded-xl border border-stone-200 transition">
+                        <div id="balance-legumes" class="bg-white p-2.5 rounded-xl border border-stone-200">
                             <div class="text-lg">🥦</div>
                             <div class="text-xs font-semibold mt-0.5">Légumes / Fruits</div>
                             <div class="text-[11px] text-stone-500 status-text">0 recette</div>
                         </div>
-                        <div id="balance-feculents" class="bg-white p-2.5 rounded-xl border border-stone-200 transition">
+                        <div id="balance-feculents" class="bg-white p-2.5 rounded-xl border border-stone-200">
                             <div class="text-lg">🥔</div>
                             <div class="text-xs font-semibold mt-0.5">Féculents</div>
                             <div class="text-[11px] text-stone-500 status-text">0 recette</div>
                         </div>
                     </div>
-                    <p id="balanceAdvice" class="text-xs text-sage-700 mt-3 font-medium">
-                        💡 Sélectionne des recettes ou clique sur "Générer un menu équilibré".
-                    </p>
+                    <p id="balanceAdvice" class="text-xs text-sage-700 mt-3 font-medium"></p>
                 </div>
             </div>
 
-            <!-- Recettes actuellement cochées dans le menu -->
-            <div class="space-y-3">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-stone-500 px-1">Repas sélectionnés dans le menu</h3>
-                <div id="selectedMenuContainer" class="space-y-3">
-                    <!-- Généré en JS -->
-                </div>
-            </div>
-
-            <!-- Sélection rapide par cases à cocher parmi toutes les recettes -->
+            <div id="selectedMenuContainer" class="space-y-3"></div>
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-stone-200/80 space-y-3">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-stone-500">Cocher / décocher des recettes</h3>
-                <div id="menuChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <!-- Généré en JS -->
-                </div>
-            </div>
-
-            <div class="flex justify-end">
-                <button onclick="switchTab('groceries')" class="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-6 py-3 rounded-xl text-sm shadow-xs transition flex items-center gap-2 cursor-pointer">
-                    Voir ma liste de courses par magasin <span>→</span>
-                </button>
+                <div id="menuChecklistContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
         </section>
 
-        <!-- ========================================================== -->
-        <!-- ONGLET 3 : LISTE DE COURSES                                -->
-        <!-- ========================================================== -->
+        <!-- ONGLET LISTE DE COURSES -->
         <section id="view-groceries" class="hidden space-y-6">
-            <!-- Résumé Budget Global & Reste à payer -->
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-stone-200/80 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                     <div class="bg-cream p-3.5 rounded-xl border border-stone-200/70">
@@ -242,222 +191,145 @@
                         <div id="remainingToPay" class="text-2xl font-bold text-sage-600 mt-0.5">0,00 €</div>
                     </div>
                     <div class="flex flex-col gap-2">
-                        <button onclick="copyGroceryList()" class="w-full py-2 px-3 bg-stone-100 hover:bg-stone-200 text-charcoal text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            📋 Copier la liste en texte
+                        <button onclick="copyGroceryList()" class="w-full py-2 px-3 bg-stone-100 hover:bg-stone-200 text-charcoal text-xs font-semibold rounded-xl transition cursor-pointer">
+                            📋 Copier la liste
                         </button>
                         <button onclick="resetCheckedGroceries()" class="w-full py-2 px-3 bg-white hover:bg-stone-50 border border-stone-200 text-stone-600 text-xs font-medium rounded-xl transition cursor-pointer">
                             Tout décocher
                         </button>
                     </div>
                 </div>
-
-                <!-- Filtres rapides par magasin avec sous-total -->
                 <div class="pt-3 border-t border-stone-100">
                     <div class="text-xs font-semibold text-stone-500 mb-2">Filtrer par magasin (avec sous-total) :</div>
-                    <div id="groceryStoreFilterBar" class="flex flex-wrap gap-2">
-                        <!-- Généré en JS -->
-                    </div>
+                    <div id="groceryStoreFilterBar" class="flex flex-wrap gap-2"></div>
                 </div>
             </div>
 
-            <!-- Ajout manuel rapide d'un article hors-recette -->
             <form onsubmit="addExtraGrocery(event)" class="bg-white p-4 rounded-2xl shadow-xs border border-stone-200/80 flex flex-col sm:flex-row gap-2.5">
-                <input type="text" id="extraName" required placeholder="Ajouter un article (ex: Eau, Thé, Éponges...)" class="flex-1 px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <input type="text" id="extraName" required placeholder="Ajouter un article (ex: Eau, Thé...)" class="flex-1 px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
                 <div class="flex flex-wrap sm:flex-nowrap gap-2">
-                    <select id="extraStore" class="px-3 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
-                        <!-- Options magasins générées en JS -->
-                    </select>
-                    <input type="number" id="extraPrice" step="0.01" min="0" placeholder="Prix €" class="w-24 px-3 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
-                    <button type="submit" class="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
-                        Ajouter
-                    </button>
+                    <select id="extraStore" class="px-3 py-2 bg-cream border border-stone-200 rounded-xl text-sm"></select>
+                    <input type="number" id="extraPrice" step="0.01" min="0" placeholder="Prix €" class="w-24 px-3 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
+                    <button type="submit" class="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-4 py-2 rounded-xl text-sm cursor-pointer">Ajouter</button>
                 </div>
             </form>
 
-            <!-- Liste groupée par magasin -->
-            <div id="groceryListContainer" class="space-y-4">
-                <!-- Généré en JS -->
-            </div>
+            <div id="groceryListContainer" class="space-y-4"></div>
         </section>
-
     </main>
 
-    <!-- ========================================================== -->
-    <!-- MODALE : AJOUTER / MODIFIER UNE RECETTE                    -->
-    <!-- ========================================================== -->
+    <!-- MODALES (Recette, Magasins, Détail) -->
     <div id="recipeModal" class="fixed inset-0 bg-black/50 z-40 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl border border-stone-200 p-5 sm:p-6 space-y-5">
             <div class="flex items-center justify-between border-b border-stone-100 pb-3">
                 <h3 id="modalTitle" class="text-lg font-bold text-charcoal">Ajouter une recette</h3>
                 <button onclick="closeRecipeModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 cursor-pointer">✕</button>
             </div>
-
             <form id="recipeForm" onsubmit="saveRecipe(event)" class="space-y-4">
                 <input type="hidden" id="editRecipeId">
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-stone-600 mb-1">Nom de la recette *</label>
-                        <input type="text" id="recName" required placeholder="Ex: Wraps Frikadellen & légumes râpés" class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:ring-2 focus:ring-sage-500 focus:outline-none">
+                        <input type="text" id="recName" required class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-stone-600 mb-1">Catégorie *</label>
-                        <select id="recCategory" class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:ring-2 focus:ring-sage-500 focus:outline-none">
+                        <select id="recCategory" class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
                             <option value="Petit-déj">🌅 Petit-déj</option>
                             <option value="Déjeuner/Dîner" selected>🍲 Déjeuner/Dîner</option>
                             <option value="Dessert">🍨 Dessert</option>
                         </select>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-stone-600 mb-1">Nombre de portions *</label>
-                        <input type="number" id="recPortions" min="1" max="12" value="2" required class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:ring-2 focus:ring-sage-500 focus:outline-none">
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Portions *</label>
+                        <input type="number" id="recPortions" min="1" max="12" value="2" required class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-600 mb-1">Temps de prépa (min)</label>
-                        <input type="number" id="recTime" min="1" max="180" value="15" class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:ring-2 focus:ring-sage-500 focus:outline-none">
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Temps (min)</label>
+                        <input type="number" id="recTime" min="1" max="180" value="15" class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
                     </div>
                 </div>
-
-                <!-- Groupes alimentaires -->
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 mb-1.5">Groupes alimentaires (équilibre du menu)</label>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1.5">Groupes alimentaires</label>
                     <div class="flex flex-wrap gap-3">
-                        <label class="flex items-center gap-2 px-3 py-1.5 bg-cream border border-stone-200 rounded-xl text-xs font-medium cursor-pointer">
-                            <input type="checkbox" id="tagProteines" class="accent-sage-500"> 🥩 Protéines
-                        </label>
-                        <label class="flex items-center gap-2 px-3 py-1.5 bg-cream border border-stone-200 rounded-xl text-xs font-medium cursor-pointer">
-                            <input type="checkbox" id="tagLegumes" class="accent-sage-500"> 🥦 Légumes / Fruits
-                        </label>
-                        <label class="flex items-center gap-2 px-3 py-1.5 bg-cream border border-stone-200 rounded-xl text-xs font-medium cursor-pointer">
-                            <input type="checkbox" id="tagFeculents" class="accent-sage-500"> 🥔 Féculents
-                        </label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 bg-cream border border-stone-200 rounded-xl text-xs font-medium cursor-pointer"><input type="checkbox" id="tagProteines"> 🥩 Protéines</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 bg-cream border border-stone-200 rounded-xl text-xs font-medium cursor-pointer"><input type="checkbox" id="tagLegumes"> 🥦 Légumes / Fruits</label>
+                        <label class="flex items-center gap-2 px-3 py-1.5 bg-cream border border-stone-200 rounded-xl text-xs font-medium cursor-pointer"><input type="checkbox" id="tagFeculents"> 🥔 Féculents</label>
                     </div>
                 </div>
-
-                <!-- Raccourci : Appliquer un magasin à tous les ingrédients -->
                 <div class="bg-amber-50/70 border border-amber-200/80 p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span class="text-xs font-medium text-amber-900">Magasin principal de cette recette :</span>
+                    <span class="text-xs font-medium text-amber-900">Magasin principal :</span>
                     <div class="flex items-center gap-2">
-                        <select id="bulkStoreSelect" class="px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg text-xs font-medium">
-                            <!-- Rempli dynamiquement -->
-                        </select>
-                        <button type="button" onclick="applyStoreToAllIngredients()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold transition cursor-pointer">
-                            Appliquer ce magasin à tous les ingrédients
-                        </button>
+                        <select id="bulkStoreSelect" class="px-2.5 py-1.5 bg-white border border-amber-200 rounded-lg text-xs font-medium"></select>
+                        <button type="button" onclick="applyStoreToAllIngredients()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold cursor-pointer">Appliquer à tous</button>
                     </div>
                 </div>
-
-                <!-- Liste des ingrédients -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                        <label class="block text-xs font-semibold text-stone-600">Ingrédients, quantité, prix (€) & magasin *</label>
-                        <button type="button" onclick="addIngredientRow()" class="text-xs font-semibold text-sage-600 hover:text-sage-700 bg-sage-50 px-2.5 py-1 rounded-lg border border-sage-200 cursor-pointer">
-                            + Ajouter un ingrédient
-                        </button>
+                        <label class="block text-xs font-semibold text-stone-600">Ingrédients *</label>
+                        <button type="button" onclick="addIngredientRow()" class="text-xs font-semibold text-sage-600 bg-sage-50 px-2.5 py-1 rounded-lg border border-sage-200 cursor-pointer">+ Ajouter</button>
                     </div>
-                    <div id="ingredientsFormList" class="space-y-2">
-                        <!-- Lignes générées en JS -->
-                    </div>
+                    <div id="ingredientsFormList" class="space-y-2"></div>
                 </div>
-
-                <!-- Notes -->
                 <div>
                     <label class="block text-xs font-semibold text-stone-600 mb-1">Préparation / Notes</label>
-                    <textarea id="recNotes" rows="2" placeholder="Ex: Râper les légumes, faire revenir à la poêle..." class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:ring-2 focus:ring-sage-500 focus:outline-none"></textarea>
+                    <textarea id="recNotes" rows="2" class="w-full px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm"></textarea>
                 </div>
-
                 <div class="flex justify-end gap-3 pt-2 border-t border-stone-100">
-                    <button type="button" onclick="closeRecipeModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Annuler</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-sage-500 hover:bg-sage-600 text-white shadow-xs cursor-pointer">Enregistrer</button>
+                    <button type="button" onclick="closeRecipeModal()" class="px-4 py-2 rounded-xl text-sm bg-stone-100 text-stone-600 cursor-pointer">Annuler</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-sage-500 text-white cursor-pointer">Enregistrer</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- MODALE : GESTION DES MAGASINS                              -->
-    <!-- ========================================================== -->
-    <div id="storesModal" class="fixed inset-0 bg-black/50 z-40 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div id="storesModal" class="fixed inset-0 bg-black/50 z-40 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-stone-200 p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-stone-100 pb-3">
                 <h3 class="text-lg font-bold text-charcoal">🏪 Gérer mes magasins</h3>
-                <button onclick="closeStoresModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 cursor-pointer">✕</button>
+                <button onclick="closeStoresModal()" class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 cursor-pointer">✕</button>
             </div>
-
             <form onsubmit="addNewStore(event)" class="flex gap-2">
-                <input type="text" id="newStoreInput" required placeholder="Nouveau magasin (ex: Netto, Edeka...)" class="flex-1 px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm focus:ring-2 focus:ring-sage-500 focus:outline-none">
-                <button type="submit" class="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-4 py-2 rounded-xl text-sm cursor-pointer">
-                    Ajouter
-                </button>
+                <input type="text" id="newStoreInput" required placeholder="Ex: Netto, Edeka..." class="flex-1 px-3.5 py-2 bg-cream border border-stone-200 rounded-xl text-sm">
+                <button type="submit" class="bg-sage-500 text-white font-semibold px-4 py-2 rounded-xl text-sm cursor-pointer">Ajouter</button>
             </form>
-
-            <ul id="storesManageList" class="divide-y divide-stone-100 max-h-64 overflow-y-auto border border-stone-200/80 rounded-xl px-3">
-                <!-- Généré en JS -->
-            </ul>
-
-            <p class="text-xs text-stone-400">
-                Les ingrédients liés à un magasin supprimé passeront automatiquement sur le premier magasin disponible.
-            </p>
+            <ul id="storesManageList" class="divide-y divide-stone-100 max-h-64 overflow-y-auto border border-stone-200/80 rounded-xl px-3"></ul>
         </div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- MODALE : DÉTAIL D'UNE RECETTE                              -->
-    <!-- ========================================================== -->
-    <div id="detailModal" class="fixed inset-0 bg-black/50 z-40 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div id="detailModalContent" class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-stone-200 p-5 sm:p-6 space-y-4">
-            <!-- Généré en JS -->
-        </div>
+    <div id="detailModal" class="fixed inset-0 bg-black/50 z-40 hidden flex items-center justify-center p-4">
+        <div id="detailModalContent" class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-stone-200 p-5 sm:p-6 space-y-4"></div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- JAVASCRIPT : LOGIQUE COMPLÈTE & AUTONOME                   -->
-    <!-- ========================================================== -->
     <script>
-        // --- 1. DONNÉES PAR DÉFAUT ---
         const DEFAULT_STORES = ['Kaufland', 'Lidl', 'Aldi', 'REWE', 'dm', 'Rossmann'];
+        // [AJOUTÉ] Jours et créneaux de la semaine
+        const DAYS_OF_WEEK = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+        const MEAL_SLOTS = ['Petit-déj', 'Midi', 'Soir'];
 
         const DEFAULT_RECIPES = [
             {
-                id: 'rec-1',
-                name: 'Wraps Frikadellen & légumes râpés',
-                category: 'Déjeuner/Dîner',
-                portions: 2,
-                time: 10,
-                tags: ['proteines', 'legumes', 'feculents'],
-                notes: 'Garnir les wraps avec les carottes râpées, la salade et les Frikadellen tranchées. Pratique à emporter froid.',
+                id: 'rec-1', name: 'Wraps Frikadellen & légumes râpés', category: 'Déjeuner/Dîner', portions: 2, time: 10,
+                tags: ['proteines', 'legumes', 'feculents'], notes: 'Garnir les wraps avec légumes râpés et Frikadellen.',
                 ingredients: [
                     { name: 'Galettes de wrap', qty: 1, unit: 'paquet', price: 1.49, store: 'Lidl' },
                     { name: 'Frikadellen', qty: 1, unit: 'barquette', price: 2.29, store: 'Kaufland' },
-                    { name: 'Carottes', qty: 200, unit: 'g', price: 0.40, store: 'Kaufland' },
-                    { name: 'Salade verte', qty: 1, unit: 'pièce', price: 0.99, store: 'Lidl' }
+                    { name: 'Carottes', qty: 200, unit: 'g', price: 0.40, store: 'Kaufland' }
                 ]
             },
             {
-                id: 'rec-2',
-                name: 'Bol de Speisequark sucré & fruits',
-                category: 'Dessert',
-                portions: 2,
-                time: 5,
-                tags: ['proteines', 'legumes'],
-                notes: 'Détendre le Speisequark avec un filet de lait et une cuillère de miel ou confiture, puis ajouter la banane en rondelles.',
+                id: 'rec-2', name: 'Bol de Speisequark sucré & fruits', category: 'Dessert', portions: 2, time: 5,
+                tags: ['proteines', 'legumes'], notes: 'Détendre avec un filet de lait et du miel ou confiture.',
                 ingredients: [
                     { name: 'Speisequark (500g)', qty: 250, unit: 'g', price: 0.75, store: 'Aldi' },
-                    { name: 'Bananes', qty: 2, unit: 'pièces', price: 0.50, store: 'Aldi' },
-                    { name: 'Miel ou confiture', qty: 1, unit: 'pot', price: 1.59, store: 'REWE' }
+                    { name: 'Bananes', qty: 2, unit: 'pièces', price: 0.50, store: 'Aldi' }
                 ]
             },
             {
-                id: 'rec-3',
-                name: 'Pâtes express courgette & œufs',
-                category: 'Déjeuner/Dîner',
-                portions: 2,
-                time: 15,
-                tags: ['proteines', 'legumes', 'feculents'],
-                notes: 'Cuire les pâtes, faire revenir la courgette râpée à la poêle et mélanger avec les œufs brouillés.',
+                id: 'rec-3', name: 'Pâtes express courgette & œufs', category: 'Déjeuner/Dîner', portions: 2, time: 15,
+                tags: ['proteines', 'legumes', 'feculents'], notes: 'Pâtes, courgette râpée et œufs brouillés.',
                 ingredients: [
                     { name: 'Pâtes', qty: 250, unit: 'g', price: 0.65, store: 'Lidl' },
                     { name: 'Courgette', qty: 1, unit: 'pièce', price: 0.79, store: 'Kaufland' },
@@ -465,27 +337,8 @@
                 ]
             },
             {
-                id: 'rec-4',
-                name: 'Riz & légumes poêlés économiques',
-                category: 'Déjeuner/Dîner',
-                portions: 2,
-                time: 20,
-                tags: ['legumes', 'feculents', 'proteines'],
-                notes: 'Cuire le riz et le faire sauter avec un mélange de légumes et des dés de jambon ou tofu.',
-                ingredients: [
-                    { name: 'Riz', qty: 200, unit: 'g', price: 0.55, store: 'Kaufland' },
-                    { name: 'Légumes surgelés / frais', qty: 300, unit: 'g', price: 1.19, store: 'Lidl' },
-                    { name: 'Dés de jambon / tofu', qty: 150, unit: 'g', price: 1.69, store: 'Kaufland' }
-                ]
-            },
-            {
-                id: 'rec-5',
-                name: 'Porridge flocons d’avoine & pomme',
-                category: 'Petit-déj',
-                portions: 1,
-                time: 7,
-                tags: ['feculents', 'legumes'],
-                notes: 'Cuire les flocons d’avoine avec de l’eau ou du lait, ajouter une pomme râpée et un peu de cannelle.',
+                id: 'rec-4', name: 'Porridge flocons d’avoine & pomme', category: 'Petit-déj', portions: 1, time: 7,
+                tags: ['feculents', 'legumes'], notes: 'Flocons d’avoine cuits avec pomme et cannelle.',
                 ingredients: [
                     { name: 'Flocons d’avoine', qty: 80, unit: 'g', price: 0.25, store: 'dm' },
                     { name: 'Pomme', qty: 1, unit: 'pièce', price: 0.45, store: 'Kaufland' }
@@ -493,425 +346,306 @@
             }
         ];
 
-        // --- 2. ÉTAT DE L'APPLICATION ---
+        // [AJOUTÉ] Initialisation d'un calendrier vide
+        function createEmptyCalendar() {
+            const cal = {};
+            DAYS_OF_WEEK.forEach(day => {
+                cal[day] = {};
+                MEAL_SLOTS.forEach(slot => {
+                    cal[day][slot] = { recipeId: '', isLeftover: false };
+                });
+            });
+            return cal;
+        }
+
         let state = {
             stores: [...DEFAULT_STORES],
             recipes: [...DEFAULT_RECIPES],
-            menu: [], // [{ recipeId, portions }]
-            checkedItems: {}, // { itemKey: true }
-            extraGroceries: [] // [{ id, name, store, price, checked }]
+            menu: [],
+            calendar: createEmptyCalendar(), // [AJOUTÉ]
+            checkedItems: {},
+            extraGroceries: []
         };
 
         let currentCategoryFilter = 'Toutes';
         let currentRecipeStoreFilter = 'Tous';
         let currentGroceryStoreFilter = 'Tous';
 
-        // --- 3. SAUVEGARDE & CHARGEMENT ---
         function loadState() {
-            const raw = localStorage.getItem('recettesEcoMultiStore_v1');
+            const raw = localStorage.getItem('recettesEcoCalendar_v1');
             if (raw) {
                 try {
-                    const parsed = JSON.parse(raw);
-                    state = {
-                        stores: Array.isArray(parsed.stores) && parsed.stores.length ? parsed.stores : [...DEFAULT_STORES],
-                        recipes: Array.isArray(parsed.recipes) ? parsed.recipes : [...DEFAULT_RECIPES],
-                        menu: Array.isArray(parsed.menu) ? parsed.menu : [],
-                        checkedItems: parsed.checkedItems || {},
-                        extraGroceries: Array.isArray(parsed.extraGroceries) ? parsed.extraGroceries : []
-                    };
-                } catch (e) {
-                    console.error('Erreur chargement localStorage :', e);
-                }
-            } else {
-                state.menu = [
-                    { recipeId: 'rec-1', portions: 2 },
-                    { recipeId: 'rec-2', portions: 2 },
-                    { recipeId: 'rec-3', portions: 2 }
-                ];
+                    const p = JSON.parse(raw);
+                    state.stores = Array.isArray(p.stores) && p.stores.length ? p.stores : [...DEFAULT_STORES];
+                    state.recipes = Array.isArray(p.recipes) ? p.recipes : [...DEFAULT_RECIPES];
+                    state.menu = Array.isArray(p.menu) ? p.menu : [];
+                    state.calendar = p.calendar ? { ...createEmptyCalendar(), ...p.calendar } : createEmptyCalendar();
+                    state.checkedItems = p.checkedItems || {};
+                    state.extraGroceries = Array.isArray(p.extraGroceries) ? p.extraGroceries : [];
+                } catch (e) {}
+            }
+            saveState();
+        }
+
+        function saveState() {
+            localStorage.setItem('recettesEcoCalendar_v1', JSON.stringify(state));
+            updateBadges();
+        }
+
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2400);
+        }
+
+        function formatPrice(n) {
+            return (Number(n) || 0).toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function getRecipeTotalPrice(recipe) {
+            return (recipe.ingredients || []).reduce((s, i) => s + (Number(i.price) || 0), 0);
+        }
+
+        // [MODIFIÉ] Prise en compte de 'calendar' dans switchTab
+        function switchTab(tabName) {
+            ['recipes', 'calendar', 'menu', 'groceries'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = t === tabName
+                    ? 'flex-1 sm:flex-none px-4 py-3 text-sm font-semibold border-b-2 border-sage-500 text-sage-600 flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer'
+                    : 'flex-1 sm:flex-none px-4 py-3 text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-charcoal flex items-center justify-center gap-2 whitespace-nowrap transition cursor-pointer';
+            });
+            if (tabName === 'recipes') renderRecipes();
+            if (tabName === 'calendar') renderWeekCalendar();
+            if (tabName === 'menu') renderMenuTab();
+            if (tabName === 'groceries') renderGroceriesTab();
+        }
+
+        // [AJOUTÉ] Rendu & actions du calendrier de la semaine
+        function renderWeekCalendar() {
+            const container = document.getElementById('weekCalendarGrid');
+            container.innerHTML = DAYS_OF_WEEK.map(day => {
+                const slotsHtml = MEAL_SLOTS.map(slot => {
+                    const entry = (state.calendar[day] && state.calendar[day][slot]) || { recipeId: '', isLeftover: false };
+                    const options = state.recipes.map(r =>
+                        `<option value="${r.id}" ${entry.recipeId === r.id ? 'selected' : ''}>${r.name} (${formatPrice(getRecipeTotalPrice(r))})</option>`
+                    ).join('');
+                    return `
+                        <div class="p-2.5 rounded-xl bg-cream border border-stone-200/80 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-stone-600">${slot}</span>
+                                ${entry.recipeId ? `
+                                    <label class="flex items-center gap-1 text-[11px] text-stone-500 cursor-pointer">
+                                        <input type="checkbox" ${entry.isLeftover ? 'checked' : ''} onchange="toggleCalendarLeftover('${day}', '${slot}', this.checked)">
+                                        Restes (0 €)
+                                    </label>` : ''}
+                            </div>
+                            <select onchange="setCalendarMeal('${day}', '${slot}', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
+                                <option value="">— Choisir une recette —</option>
+                                ${options}
+                            </select>
+                        </div>
+                    `;
+                }).join('');
+                return `
+                    <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs space-y-3">
+                        <h3 class="font-bold text-charcoal border-b border-stone-100 pb-2">${day}</h3>
+                        <div class="space-y-2">${slotsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setCalendarMeal(day, slot, recipeId) {
+            if (!state.calendar[day]) state.calendar[day] = {};
+            state.calendar[day][slot] = { recipeId, isLeftover: false };
+            saveState();
+            renderWeekCalendar();
+        }
+
+        function toggleCalendarLeftover(day, slot, isLeftover) {
+            if (state.calendar[day] && state.calendar[day][slot]) {
+                state.calendar[day][slot].isLeftover = isLeftover;
                 saveState();
             }
         }
 
-        function saveState() {
-            localStorage.setItem('recettesEcoMultiStore_v1', JSON.stringify(state));
-            updateBadges();
-        }
-
-        function updateBadges() {
-            document.getElementById('headerStoreCount').textContent = state.stores.length;
-            document.getElementById('badge-recipes').textContent = state.recipes.length;
-            document.getElementById('badge-menu').textContent = state.menu.length;
-            const groceries = computeAggregatedGroceries();
-            const remainingItems = groceries.filter(g => !g.checked).length;
-            document.getElementById('badge-groceries').textContent = remainingItems;
-        }
-
-        function showToast(message, icon = '✅') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            document.getElementById('toast-icon').textContent = icon;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 2800);
-        }
-
-        function formatEuro(amount) {
-            return (Number(amount) || 0).toFixed(2).replace('.', ',') + ' €';
-        }
-
-        function getRecipeTotalPrice(recipe) {
-            return recipe.ingredients.reduce((sum, ing) => sum + (parseFloat(ing.price) || 0), 0);
-        }
-
-        // --- 4. NAVIGATION ---
-        function switchTab(tab) {
-            ['recipes', 'menu', 'groceries'].forEach(t => {
-                document.getElementById(`view-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-${t}`);
-                btn.classList.remove('border-sage-500', 'text-sage-600', 'font-semibold');
-                btn.classList.add('border-transparent', 'text-stone-500', 'font-medium');
-            });
-
-            document.getElementById(`view-${tab}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-${tab}`);
-            activeBtn.classList.add('border-sage-500', 'text-sage-600', 'font-semibold');
-            activeBtn.classList.remove('border-transparent', 'text-stone-500', 'font-medium');
-
-            if (tab === 'recipes') {
-                renderRecipeStoreFilters();
-                renderRecipes();
-            } else if (tab === 'menu') {
-                renderMenu();
-            } else if (tab === 'groceries') {
-                populateExtraStoreSelect();
-                renderGroceries();
-            }
-        }
-
-        // --- 5. GESTION DES MAGASINS ---
-        function openStoresModal() {
-            renderStoresManageList();
-            document.getElementById('storesModal').classList.remove('hidden');
-        }
-
-        function closeStoresModal() {
-            document.getElementById('storesModal').classList.add('hidden');
-        }
-
-        function renderStoresManageList() {
-            const list = document.getElementById('storesManageList');
-            list.innerHTML = state.stores.map(store => `
-                <li class="py-2.5 flex items-center justify-between text-sm">
-                    <span class="font-medium text-charcoal">🏪 ${store}</span>
-                    <button onclick="deleteStore('${store.replace(/'/g, "\\'")}')" class="text-xs text-stone-400 hover:text-red-600 px-2 py-1 rounded-lg hover:bg-red-50 transition cursor-pointer">
-                        Supprimer
-                    </button>
-                </li>
-            `).join('');
-        }
-
-        function addNewStore(e) {
-            e.preventDefault();
-            const input = document.getElementById('newStoreInput');
-            const name = input.value.trim();
-            if (!name) return;
-
-            if (state.stores.some(s => s.toLowerCase() === name.toLowerCase())) {
-                showToast('Ce magasin existe déjà', '⚠️');
-                return;
-            }
-
-            state.stores.push(name);
-            input.value = '';
-            saveState();
-            renderStoresManageList();
-            renderRecipeStoreFilters();
-            renderRecipes();
-            renderGroceries();
-            showToast(`Magasin "${name}" ajouté !`, '🏪');
-        }
-
-        function deleteStore(storeName) {
-            if (state.stores.length <= 1) {
-                showToast('Il faut garder au moins un magasin', '⚠️');
-                return;
-            }
-            state.stores = state.stores.filter(s => s !== storeName);
-            const fallbackStore = state.stores[0];
-
-            // Réaffecter les ingrédients qui utilisaient ce magasin
-            state.recipes.forEach(rec => {
-                rec.ingredients.forEach(ing => {
-                    if (ing.store === storeName) ing.store = fallbackStore;
-                });
-            });
-            state.extraGroceries.forEach(ex => {
-                if (ex.store === storeName) ex.store = fallbackStore;
-            });
-
-            if (currentRecipeStoreFilter === storeName) currentRecipeStoreFilter = 'Tous';
-            if (currentGroceryStoreFilter === storeName) currentGroceryStoreFilter = 'Tous';
-
-            saveState();
-            renderStoresManageList();
-            renderRecipeStoreFilters();
-            renderRecipes();
-            renderGroceries();
-            showToast(`Magasin "${storeName}" supprimé`, '🗑️');
-        }
-
-        function populateExtraStoreSelect() {
-            const select = document.getElementById('extraStore');
-            select.innerHTML = state.stores.map(s => `<option value="${s}">${s}</option>`).join('');
-        }
-
-        // --- 6. ONGLET RECETTES & FILTRES ---
-        function setCategoryFilter(category) {
-            currentCategoryFilter = category;
-            document.querySelectorAll('.cat-pill').forEach(btn => {
-                const isSelected = (category === 'Toutes' && btn.textContent.trim() === 'Toutes') || btn.textContent.includes(category);
-                if (isSelected) {
-                    btn.classList.add('bg-sage-500', 'text-white', 'font-semibold');
-                    btn.classList.remove('bg-stone-100', 'text-stone-600', 'font-medium');
-                } else {
-                    btn.classList.remove('bg-sage-500', 'text-white', 'font-semibold');
-                    btn.classList.add('bg-stone-100', 'text-stone-600', 'font-medium');
+        function autoFillWeekCalendar() {
+            if (!state.recipes.length) return showToast('Ajoute d’abord des recettes', '⚠️');
+            const breakfast = state.recipes.filter(r => r.category === 'Petit-déj');
+            const mains = state.recipes.filter(r => r.category === 'Déjeuner/Dîner');
+            const pool = mains.length ? mains : state.recipes;
+            DAYS_OF_WEEK.forEach((day, idx) => {
+                if (breakfast.length && !state.calendar[day]['Petit-déj'].recipeId) {
+                    state.calendar[day]['Petit-déj'].recipeId = breakfast[idx % breakfast.length].id;
+                }
+                if (!state.calendar[day]['Midi'].recipeId) {
+                    state.calendar[day]['Midi'].recipeId = pool[idx % pool.length].id;
+                }
+                if (!state.calendar[day]['Soir'].recipeId) {
+                    state.calendar[day]['Soir'].recipeId = pool[(idx + 1) % pool.length].id;
                 }
             });
-            renderRecipes();
+            saveState();
+            renderWeekCalendar();
+            showToast('Calendrier de la semaine rempli !', '📅');
         }
 
-        function renderRecipeStoreFilters() {
-            const container = document.getElementById('recipeStoreFilters');
-            const storesList = ['Tous', ...state.stores];
-            container.innerHTML = `<span class="text-xs font-semibold text-stone-400 mr-1">Magasin :</span>` +
-                storesList.map(store => {
-                    const active = currentRecipeStoreFilter === store;
-                    return `
-                        <button onclick="setRecipeStoreFilter('${store.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full text-xs transition cursor-pointer ${active ? 'bg-amber-600 text-white font-semibold' : 'bg-amber-50 text-amber-800 hover:bg-amber-100 font-medium'}">
-                            ${store === 'Tous' ? 'Tous les magasins' : '🏪 ' + store}
-                        </button>
-                    `;
-                }).join('');
+        function clearWeekCalendar() {
+            state.calendar = createEmptyCalendar();
+            saveState();
+            renderWeekCalendar();
+            showToast('Calendrier vidé', '🗑️');
+        }
+
+        // --- RECETTES, MENU, COURSES & MAGASINS ---
+        function setCategoryFilter(cat) {
+            currentCategoryFilter = cat;
+            renderRecipes();
         }
 
         function setRecipeStoreFilter(store) {
             currentRecipeStoreFilter = store;
-            renderRecipeStoreFilters();
             renderRecipes();
         }
 
         function renderRecipes() {
-            const grid = document.getElementById('recipesGrid');
-            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+            const storeBar = document.getElementById('recipeStoreFilters');
+            storeBar.innerHTML = `<span class="text-xs font-semibold text-stone-400 mr-1">Magasin :</span>` +
+                ['Tous', ...state.stores].map(st => {
+                    const active = currentRecipeStoreFilter === st;
+                    return `<button onclick="setRecipeStoreFilter('${st.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${active ? 'bg-amber-600 text-white font-semibold' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">${st === 'Tous' ? 'Tous les magasins' : '🏪 ' + st}</button>`;
+                }).join('');
 
-            const filtered = state.recipes.filter(rec => {
-                const matchCat = currentCategoryFilter === 'Toutes' || rec.category === currentCategoryFilter;
-                const matchStore = currentRecipeStoreFilter === 'Tous' || rec.ingredients.some(i => i.store === currentRecipeStoreFilter);
-                const matchSearch = !search ||
-                    rec.name.toLowerCase().includes(search) ||
-                    rec.ingredients.some(i => i.name.toLowerCase().includes(search));
-                return matchCat && matchStore && matchSearch;
+            const filtered = state.recipes.filter(r => {
+                const matchCat = currentCategoryFilter === 'Toutes' || r.category === currentCategoryFilter;
+                const matchStore = currentRecipeStoreFilter === 'Tous' || (r.ingredients || []).some(i => i.store === currentRecipeStoreFilter);
+                const matchQ = !q || r.name.toLowerCase().includes(q) || (r.ingredients || []).some(i => i.name.toLowerCase().includes(q));
+                return matchCat && matchStore && matchQ;
             });
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-stone-200">
-                        <p class="text-sm text-stone-500">Aucune recette ne correspond à ces filtres.</p>
-                    </div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(rec => {
-                const totalPrice = getRecipeTotalPrice(rec);
-                const pricePerPortion = totalPrice / (rec.portions || 1);
-                const inMenu = state.menu.some(m => m.recipeId === rec.id);
-                const storesUsed = [...new Set(rec.ingredients.map(i => i.store).filter(Boolean))];
-
-                const tagBadges = [
-                    rec.tags.includes('proteines') ? '<span class="px-2 py-0.5 bg-terracotta-50 text-terracotta-600 rounded-md text-[11px] font-medium">🥩 Protéines</span>' : '',
-                    rec.tags.includes('legumes') ? '<span class="px-2 py-0.5 bg-sage-50 text-sage-700 rounded-md text-[11px] font-medium">🥦 Légumes/Fruits</span>' : '',
-                    rec.tags.includes('feculents') ? '<span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded-md text-[11px] font-medium">🥔 Féculents</span>' : ''
-                ].join('');
-
-                const storeBadges = storesUsed.map(s =>
-                    `<span class="px-2 py-0.5 bg-stone-100 text-stone-700 rounded-md text-[11px] font-medium">🏪 ${s}</span>`
-                ).join('');
-
+            const grid = document.getElementById('recipesGrid');
+            grid.innerHTML = filtered.map(r => {
+                const total = getRecipeTotalPrice(r);
+                const perPortion = total / (r.portions || 1);
+                const stores = [...new Set((r.ingredients || []).map(i => i.store).filter(Boolean))];
                 return `
-                <article class="bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-md transition flex flex-col justify-between p-5">
-                    <div>
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">${rec.category}</span>
-                            <div class="text-right">
-                                <span class="text-base font-bold text-sage-600">${formatEuro(pricePerPortion)}</span>
-                                <span class="text-[11px] text-stone-400 block">/ portion (${formatEuro(totalPrice)} total)</span>
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sage-50 text-sage-700">${r.category}</span>
+                                <span class="text-sm font-bold text-charcoal">${formatPrice(total)} <span class="text-xs font-normal text-stone-400">(${formatPrice(perPortion)}/part)</span></span>
+                            </div>
+                            <h3 class="font-bold text-base text-charcoal">${r.name}</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${stores.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70">🏪 ${s}</span>`).join('')}
                             </div>
                         </div>
-
-                        <h3 onclick="openDetailModal('${rec.id}')" class="font-bold text-lg text-charcoal mt-3 hover:text-sage-600 cursor-pointer transition">
-                            ${rec.name}
-                        </h3>
-
-                        <div class="flex items-center gap-3 text-xs text-stone-500 mt-1">
-                            <span>⏱️ ${rec.time} min</span>
-                            <span>•</span>
-                            <span>🍽️ ${rec.portions} portions</span>
+                        <div class="flex items-center justify-between pt-3 border-t border-stone-100 text-xs">
+                            <button onclick="openDetailModal('${r.id}')" class="font-semibold text-sage-600 hover:underline cursor-pointer">Voir ingrédients</button>
+                            <div class="flex gap-3">
+                                <button onclick="openRecipeModal('${r.id}')" class="text-stone-500 hover:text-charcoal cursor-pointer">Modifier</button>
+                                <button onclick="deleteRecipe('${r.id}')" class="text-terracotta-500 hover:text-terracotta-600 cursor-pointer">Supprimer</button>
+                            </div>
                         </div>
-
-                        <div class="flex flex-wrap gap-1.5 mt-3">
-                            ${tagBadges}
-                        </div>
-
-                        <div class="flex flex-wrap gap-1.5 mt-2">
-                            ${storeBadges}
-                        </div>
-
-                        <p class="text-xs text-stone-500 mt-3 line-clamp-2">
-                            <strong>Ingrédients :</strong> ${rec.ingredients.map(i => `${i.name} (${formatEuro(i.price)} • ${i.store})`).join(', ')}
-                        </p>
                     </div>
-
-                    <div class="pt-4 mt-4 border-t border-stone-100 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1">
-                            <button onclick="openDetailModal('${rec.id}')" class="px-3 py-1.5 text-xs font-medium text-stone-600 hover:bg-stone-100 rounded-lg transition cursor-pointer">
-                                Détails
-                            </button>
-                            <button onclick="openRecipeModal('${rec.id}')" class="px-2.5 py-1.5 text-xs font-medium text-stone-500 hover:bg-stone-100 rounded-lg transition cursor-pointer" title="Modifier">
-                                ✏️
-                            </button>
-                            <button onclick="deleteRecipe('${rec.id}')" class="px-2.5 py-1.5 text-xs font-medium text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer" title="Supprimer">
-                                🗑️
-                            </button>
-                        </div>
-
-                        <button onclick="toggleRecipeInMenu('${rec.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${inMenu ? 'bg-sage-100 text-sage-700 border border-sage-300' : 'bg-sage-500 hover:bg-sage-600 text-white shadow-xs'}">
-                            ${inMenu ? '✓ Dans le menu' : '+ Au menu'}
-                        </button>
-                    </div>
-                </article>`;
-            }).join('');
+                `;
+            }).join('') || `<p class="col-span-full text-center text-stone-400 py-8">Aucune recette trouvée.</p>`;
         }
 
-        // --- 7. FORMULAIRE AJOUT / MODIFICATION DE RECETTE ---
-        function openRecipeModal(recipeId = null) {
-            const modal = document.getElementById('recipeModal');
-            const form = document.getElementById('recipeForm');
-            const ingList = document.getElementById('ingredientsFormList');
+        function openRecipeModal(id = null) {
+            document.getElementById('recipeForm').reset();
+            document.getElementById('editRecipeId').value = '';
+            document.getElementById('ingredientsFormList').innerHTML = '';
             const bulkSelect = document.getElementById('bulkStoreSelect');
-
             bulkSelect.innerHTML = state.stores.map(s => `<option value="${s}">${s}</option>`).join('');
-            form.reset();
-            ingList.innerHTML = '';
 
-            if (recipeId) {
-                const rec = state.recipes.find(r => r.id === recipeId);
+            if (id) {
+                const r = state.recipes.find(x => x.id === id);
+                if (!r) return;
                 document.getElementById('modalTitle').textContent = 'Modifier la recette';
-                document.getElementById('editRecipeId').value = rec.id;
-                document.getElementById('recName').value = rec.name;
-                document.getElementById('recCategory').value = rec.category;
-                document.getElementById('recPortions').value = rec.portions;
-                document.getElementById('recTime').value = rec.time;
-                document.getElementById('recNotes').value = rec.notes || '';
-                document.getElementById('tagProteines').checked = rec.tags.includes('proteines');
-                document.getElementById('tagLegumes').checked = rec.tags.includes('legumes');
-                document.getElementById('tagFeculents').checked = rec.tags.includes('feculents');
-
-                rec.ingredients.forEach(ing => addIngredientRow(ing));
+                document.getElementById('editRecipeId').value = r.id;
+                document.getElementById('recName').value = r.name;
+                document.getElementById('recCategory').value = r.category;
+                document.getElementById('recPortions').value = r.portions;
+                document.getElementById('recTime').value = r.time || 15;
+                document.getElementById('tagProteines').checked = (r.tags || []).includes('proteines');
+                document.getElementById('tagLegumes').checked = (r.tags || []).includes('legumes');
+                document.getElementById('tagFeculents').checked = (r.tags || []).includes('feculents');
+                document.getElementById('recNotes').value = r.notes || '';
+                (r.ingredients || []).forEach(i => addIngredientRow(i));
             } else {
                 document.getElementById('modalTitle').textContent = 'Ajouter une recette';
-                document.getElementById('editRecipeId').value = '';
                 addIngredientRow();
             }
-
-            modal.classList.remove('hidden');
+            document.getElementById('recipeModal').classList.remove('hidden');
         }
 
         function closeRecipeModal() {
             document.getElementById('recipeModal').classList.add('hidden');
         }
 
-        function addIngredientRow(ing = null) {
-            const defaultStore = state.stores[0] || 'Kaufland';
-            const data = ing || { name: '', qty: 1, unit: 'pièce', price: '', store: defaultStore };
-            const storeOptions = state.stores.map(s =>
-                `<option value="${s}" ${data.store === s ? 'selected' : ''}>${s}</option>`
-            ).join('');
-
+        function addIngredientRow(ing = {}) {
             const row = document.createElement('div');
-            row.className = 'ing-row grid grid-cols-12 gap-1.5 items-center bg-cream p-2.5 rounded-xl border border-stone-200';
+            row.className = 'ing-row grid grid-cols-2 sm:grid-cols-12 gap-2 items-center bg-cream p-2 rounded-xl border border-stone-200/70';
+            const storeOpts = state.stores.map(s => `<option value="${s}" ${(ing.store || state.stores[0]) === s ? 'selected' : ''}>${s}</option>`).join('');
             row.innerHTML = `
-                <input type="text" placeholder="Ingrédient *" value="${data.name}" required class="ing-name col-span-12 sm:col-span-4 px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
-                <input type="number" step="any" min="0" placeholder="Qté" value="${data.qty}" required class="ing-qty col-span-3 sm:col-span-2 px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
-                <input type="text" placeholder="Unité" value="${data.unit}" required class="ing-unit col-span-4 sm:col-span-2 px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
-                <select class="ing-store col-span-5 sm:col-span-2 px-1.5 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
-                    ${storeOptions}
-                </select>
-                <input type="number" step="0.01" min="0" placeholder="€" value="${data.price}" required class="ing-price col-span-10 sm:col-span-1 px-1.5 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
-                <button type="button" onclick="this.parentElement.remove()" class="col-span-2 sm:col-span-1 text-stone-400 hover:text-red-500 text-center font-bold text-sm cursor-pointer">✕</button>
+                <input type="text" placeholder="Ingrédient" value="${ing.name || ''}" required class="ing-name col-span-2 sm:col-span-4 px-2.5 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
+                <input type="number" step="any" placeholder="Qté" value="${ing.qty ?? 1}" class="ing-qty sm:col-span-2 px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
+                <input type="text" placeholder="Unité" value="${ing.unit || 'g'}" class="ing-unit sm:col-span-2 px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
+                <input type="number" step="0.01" min="0" placeholder="Prix €" value="${ing.price ?? 0}" class="ing-price sm:col-span-2 px-2 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">
+                <div class="col-span-2 sm:col-span-2 flex gap-1">
+                    <select class="ing-store flex-1 px-1.5 py-1.5 bg-white border border-stone-200 rounded-lg text-xs">${storeOpts}</select>
+                    <button type="button" onclick="this.closest('.ing-row').remove()" class="px-2 text-stone-400 hover:text-terracotta-500 cursor-pointer">✕</button>
+                </div>
             `;
             document.getElementById('ingredientsFormList').appendChild(row);
         }
 
         function applyStoreToAllIngredients() {
-            const chosenStore = document.getElementById('bulkStoreSelect').value;
-            document.querySelectorAll('#ingredientsFormList .ing-store').forEach(select => {
-                select.value = chosenStore;
-            });
-            showToast(`Magasin "${chosenStore}" appliqué à tous les ingrédients`, '🏪');
+            const store = document.getElementById('bulkStoreSelect').value;
+            document.querySelectorAll('.ing-store').forEach(sel => sel.value = store);
+            showToast(`Magasin "${store}" appliqué aux ingrédients`, '🏪');
         }
 
         function saveRecipe(e) {
             e.preventDefault();
-            const id = document.getElementById('editRecipeId').value;
+            const id = document.getElementById('editRecipeId').value || 'rec-' + Date.now();
             const tags = [];
             if (document.getElementById('tagProteines').checked) tags.push('proteines');
             if (document.getElementById('tagLegumes').checked) tags.push('legumes');
             if (document.getElementById('tagFeculents').checked) tags.push('feculents');
 
-            const ingredients = [];
-            document.querySelectorAll('#ingredientsFormList .ing-row').forEach(row => {
-                const name = row.querySelector('.ing-name').value.trim();
-                if (name) {
-                    ingredients.push({
-                        name,
-                        qty: parseFloat(row.querySelector('.ing-qty').value) || 1,
-                        unit: row.querySelector('.ing-unit').value.trim() || 'pièce',
-                        store: row.querySelector('.ing-store').value || state.stores[0],
-                        price: parseFloat(row.querySelector('.ing-price').value) || 0
-                    });
-                }
-            });
+            const ingredients = [...document.querySelectorAll('.ing-row')].map(row => ({
+                name: row.querySelector('.ing-name').value.trim(),
+                qty: Number(row.querySelector('.ing-qty').value) || 1,
+                unit: row.querySelector('.ing-unit').value.trim() || 'unité',
+                price: Number(row.querySelector('.ing-price').value) || 0,
+                store: row.querySelector('.ing-store').value || state.stores[0]
+            })).filter(i => i.name);
 
-            if (ingredients.length === 0) {
-                showToast('Ajoute au moins un ingrédient', '⚠️');
-                return;
-            }
-
-            const recipeData = {
-                id: id || 'rec-' + Date.now(),
+            const rec = {
+                id,
                 name: document.getElementById('recName').value.trim(),
                 category: document.getElementById('recCategory').value,
-                portions: parseInt(document.getElementById('recPortions').value) || 2,
-                time: parseInt(document.getElementById('recTime').value) || 15,
+                portions: Number(document.getElementById('recPortions').value) || 1,
+                time: Number(document.getElementById('recTime').value) || 15,
                 tags,
                 notes: document.getElementById('recNotes').value.trim(),
                 ingredients
             };
 
-            if (id) {
-                const idx = state.recipes.findIndex(r => r.id === id);
-                state.recipes[idx] = recipeData;
-                showToast('Recette modifiée !');
-            } else {
-                state.recipes.unshift(recipeData);
-                showToast('Recette ajoutée !');
-            }
+            const idx = state.recipes.findIndex(r => r.id === id);
+            if (idx >= 0) state.recipes[idx] = rec;
+            else state.recipes.unshift(rec);
 
             saveState();
             closeRecipeModal();
             renderRecipes();
+            showToast('Recette enregistrée !');
         }
 
         function deleteRecipe(id) {
@@ -923,65 +657,37 @@
         }
 
         function openDetailModal(id) {
-            const rec = state.recipes.find(r => r.id === id);
-            if (!rec) return;
-            const total = getRecipeTotalPrice(rec);
-
+            const r = state.recipes.find(x => x.id === id);
+            if (!r) return;
             document.getElementById('detailModalContent').innerHTML = `
-                <div class="flex items-start justify-between gap-3 border-b border-stone-100 pb-3">
+                <div class="flex items-start justify-between gap-2 border-b border-stone-100 pb-3">
                     <div>
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sage-50 text-sage-700">${rec.category}</span>
-                        <h3 class="text-xl font-bold text-charcoal mt-1.5">${rec.name}</h3>
+                        <span class="text-xs font-semibold text-sage-600">${r.category} • ${r.portions} portion(s)</span>
+                        <h3 class="text-lg font-bold text-charcoal">${r.name}</h3>
                     </div>
-                    <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 cursor-pointer">✕</button>
+                    <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-stone-100 cursor-pointer">✕</button>
                 </div>
-                <div class="flex flex-wrap gap-4 text-xs text-stone-600 bg-cream p-3 rounded-xl">
-                    <span>⏱️ <strong>${rec.time} min</strong></span>
-                    <span>🍽️ <strong>${rec.portions} portions</strong></span>
-                    <span>💶 <strong>${formatEuro(total)}</strong> (${formatEuro(total / rec.portions)} / portion)</span>
-                </div>
-                <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Ingrédients</h4>
-                    <ul class="divide-y divide-stone-100 bg-cream rounded-xl px-3.5 py-1 border border-stone-200/70">
-                        ${rec.ingredients.map(i => `
-                            <li class="py-2 flex items-center justify-between gap-2 text-sm">
-                                <div>
-                                    <strong>${i.qty} ${i.unit}</strong> ${i.name}
-                                    <span class="ml-1.5 text-[11px] bg-white border border-stone-200 px-2 py-0.5 rounded-md text-stone-600">🏪 ${i.store}</span>
-                                </div>
-                                <span class="font-semibold text-charcoal">${formatEuro(i.price)}</span>
-                            </li>
-                        `).join('')}
-                    </ul>
-                </div>
-                ${rec.notes ? `
-                <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Préparation / Notes</h4>
-                    <p class="text-sm text-stone-700 bg-sage-50/60 p-3.5 rounded-xl border border-sage-100 leading-relaxed">${rec.notes}</p>
-                </div>` : ''}
-                <div class="flex justify-end pt-2">
-                    <button onclick="toggleRecipeInMenu('${rec.id}'); document.getElementById('detailModal').classList.add('hidden');" class="bg-sage-500 hover:bg-sage-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
-                        Ajouter / Retirer du menu
-                    </button>
-                </div>
+                <ul class="divide-y divide-stone-100 text-sm">
+                    ${(r.ingredients || []).map(i => `
+                        <li class="py-2 flex items-center justify-between gap-2">
+                            <span>${i.name} <span class="text-stone-400">(${i.qty} ${i.unit})</span></span>
+                            <span class="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-800">${i.store} • ${formatPrice(i.price)}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+                ${r.notes ? `<p class="text-xs text-stone-600 bg-cream p-3 rounded-xl">${r.notes}</p>` : ''}
             `;
             document.getElementById('detailModal').classList.remove('hidden');
         }
 
-        // --- 8. MENU & ÉQUILIBRE ---
-        function toggleRecipeInMenu(recipeId) {
+        // Menu & Équilibre
+        function toggleMenuRecipe(recipeId) {
             const idx = state.menu.findIndex(m => m.recipeId === recipeId);
-            if (idx > -1) {
-                state.menu.splice(idx, 1);
-                showToast('Retiré du menu', '🗓️');
-            } else {
-                const rec = state.recipes.find(r => r.id === recipeId);
-                state.menu.push({ recipeId, portions: rec ? rec.portions : 2 });
-                showToast('Ajouté au menu !', '🗓️');
-            }
+            const rec = state.recipes.find(r => r.id === recipeId);
+            if (idx >= 0) state.menu.splice(idx, 1);
+            else state.menu.push({ recipeId, portions: rec ? rec.portions : 1 });
             saveState();
-            renderRecipes();
-            renderMenu();
+            renderMenuTab();
         }
 
         function updateMenuPortions(recipeId, delta) {
@@ -989,422 +695,321 @@
             if (!item) return;
             item.portions = Math.max(1, item.portions + delta);
             saveState();
-            renderMenu();
+            renderMenuTab();
         }
 
         function clearMenu() {
             state.menu = [];
             saveState();
-            renderMenu();
-            renderRecipes();
-            showToast('Sélection du menu réinitialisée', '🧹');
+            renderMenuTab();
         }
 
         function generateBalancedWeek() {
-            if (state.recipes.length === 0) return;
-
-            const shuffled = [...state.recipes].sort(() => Math.random() - 0.5);
-            const target = Math.min(4, shuffled.length);
-            const selected = [];
-            const neededTags = ['proteines', 'legumes', 'feculents'];
-
-            // 1. Couvrir chaque groupe alimentaire si possible
-            neededTags.forEach(tag => {
-                if (selected.length < target) {
-                    const match = shuffled.find(r => !selected.includes(r) && r.tags.includes(tag));
-                    if (match) selected.push(match);
-                }
+            if (!state.recipes.length) return;
+            const picked = [];
+            ['proteines', 'legumes', 'feculents'].forEach(tag => {
+                const match = state.recipes.find(r => (r.tags || []).includes(tag) && !picked.includes(r.id));
+                if (match) picked.push(match.id);
             });
-
-            // 2. Compléter avec les recettes restantes les plus économiques
-            const rest = shuffled
-                .filter(r => !selected.includes(r))
-                .sort((a, b) => (getRecipeTotalPrice(a) / (a.portions || 1)) - (getRecipeTotalPrice(b) / (b.portions || 1)));
-
-            for (const r of rest) {
-                if (selected.length >= target) break;
-                selected.push(r);
+            for (const r of state.recipes) {
+                if (picked.length >= 4) break;
+                if (!picked.includes(r.id)) picked.push(r.id);
             }
-
-            state.menu = selected.map(r => ({ recipeId: r.id, portions: r.portions }));
+            state.menu = picked.map(id => {
+                const r = state.recipes.find(x => x.id === id);
+                return { recipeId: id, portions: r ? r.portions : 1 };
+            });
             saveState();
-            renderMenu();
-            renderRecipes();
-            showToast(`Menu équilibré (${selected.length} recettes) généré !`, '✨');
+            renderMenuTab();
+            showToast('Menu équilibré généré !', '✨');
         }
 
-        function renderMenu() {
-            const selectedContainer = document.getElementById('selectedMenuContainer');
-            const checklistContainer = document.getElementById('menuChecklistContainer');
+        function renderMenuTab() {
+            const selContainer = document.getElementById('selectedMenuContainer');
+            const chkContainer = document.getElementById('menuChecklistContainer');
+            let budget = 0;
+            const counts = { proteines: 0, legumes: 0, feculents: 0 };
 
-            let protCount = 0, legCount = 0, fecCount = 0;
-            let totalBudget = 0;
-
-            if (state.menu.length === 0) {
-                selectedContainer.innerHTML = `
-                    <div class="bg-white rounded-2xl p-6 text-center border border-stone-200 space-y-3">
-                        <p class="text-sm text-stone-500">Aucune recette sélectionnée dans le menu pour l'instant.</p>
-                        <button onclick="generateBalancedWeek()" class="bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer">
-                            Générer un menu équilibré
-                        </button>
-                    </div>`;
-            } else {
-                selectedContainer.innerHTML = state.menu.map(item => {
-                    const rec = state.recipes.find(r => r.id === item.recipeId);
-                    if (!rec) return '';
-
-                    const ratio = item.portions / (rec.portions || 1);
-                    const cost = getRecipeTotalPrice(rec) * ratio;
-                    totalBudget += cost;
-
-                    if (rec.tags.includes('proteines')) protCount++;
-                    if (rec.tags.includes('legumes')) legCount++;
-                    if (rec.tags.includes('feculents')) fecCount++;
-
-                    return `
-                    <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">${rec.category}</span>
-                            <h4 class="font-bold text-base text-charcoal mt-1">${rec.name}</h4>
-                            <p class="text-xs text-stone-500 mt-0.5">Budget estimé : <strong class="text-sage-600">${formatEuro(cost)}</strong></p>
-                        </div>
-
-                        <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100">
-                            <div class="flex items-center gap-2 bg-cream px-2.5 py-1 rounded-xl border border-stone-200">
-                                <button onclick="updateMenuPortions('${rec.id}', -1)" class="w-6 h-6 rounded-lg bg-white text-stone-600 font-bold hover:bg-stone-100 cursor-pointer">-</button>
-                                <span class="text-xs font-semibold min-w-[65px] text-center">${item.portions} portions</span>
-                                <button onclick="updateMenuPortions('${rec.id}', 1)" class="w-6 h-6 rounded-lg bg-white text-stone-600 font-bold hover:bg-stone-100 cursor-pointer">+</button>
-                            </div>
-                            <button onclick="toggleRecipeInMenu('${rec.id}')" class="p-2 text-stone-400 hover:text-red-500 rounded-lg transition cursor-pointer" title="Retirer">
-                                ✕
-                            </button>
-                        </div>
-                    </div>`;
-                }).join('');
-            }
-
-            // Checklist rapide de toutes les recettes
-            checklistContainer.innerHTML = state.recipes.map(rec => {
-                const checked = state.menu.some(m => m.recipeId === rec.id);
-                const pricePerPortion = getRecipeTotalPrice(rec) / (rec.portions || 1);
+            selContainer.innerHTML = state.menu.map(item => {
+                const r = state.recipes.find(x => x.id === item.recipeId);
+                if (!r) return '';
+                const factor = item.portions / (r.portions || 1);
+                const cost = getRecipeTotalPrice(r) * factor;
+                budget += cost;
+                (r.tags || []).forEach(t => { if (counts[t] !== undefined) counts[t]++; });
                 return `
-                <label class="flex items-center justify-between gap-3 p-3 rounded-xl border cursor-pointer transition ${checked ? 'bg-sage-50/70 border-sage-300' : 'bg-cream border-stone-200 hover:bg-stone-100/60'}">
-                    <div class="flex items-center gap-2.5">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRecipeInMenu('${rec.id}')" class="w-4 h-4 rounded accent-sage-500 cursor-pointer">
+                    <div class="bg-white p-4 rounded-xl border border-stone-200/80 flex items-center justify-between gap-3">
                         <div>
-                            <div class="text-sm font-semibold text-charcoal">${rec.name}</div>
-                            <div class="text-[11px] text-stone-500">${rec.category} • ~${formatEuro(pricePerPortion)}/portion</div>
+                            <div class="font-semibold text-sm">${r.name}</div>
+                            <div class="text-xs text-stone-500">Coût estimé : ${formatPrice(cost)}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateMenuPortions('${r.id}', -1)" class="w-7 h-7 rounded-lg bg-stone-100 cursor-pointer">-</button>
+                            <span class="text-xs font-bold">${item.portions} part(s)</span>
+                            <button onclick="updateMenuPortions('${r.id}', 1)" class="w-7 h-7 rounded-lg bg-stone-100 cursor-pointer">+</button>
                         </div>
                     </div>
-                </label>`;
-            }).join('');
+                `;
+            }).join('') || `<p class="text-sm text-stone-400">Aucune recette cochée dans le menu.</p>`;
 
-            // Mise à jour des jauges d'équilibre
-            document.getElementById('menuBudgetPreview').textContent = `Budget total estimé : ${formatEuro(totalBudget)}`;
-            setBalanceState('balance-proteines', protCount);
-            setBalanceState('balance-legumes', legCount);
-            setBalanceState('balance-feculents', fecCount);
-
-            const advice = document.getElementById('balanceAdvice');
-            if (state.menu.length === 0) {
-                advice.textContent = '💡 Sélectionne des recettes ou clique sur "Générer un menu équilibré".';
-            } else if (protCount > 0 && legCount > 0 && fecCount > 0) {
-                advice.textContent = '🌟 Équilibre complet : protéines, légumes/fruits et féculents sont présents dans ta sélection.';
-            } else {
-                const missing = [];
-                if (protCount === 0) missing.push('protéines');
-                if (legCount === 0) missing.push('légumes ou fruits');
-                if (fecCount === 0) missing.push('féculents');
-                advice.textContent = `💡 Pense à ajouter une recette contenant des ${missing.join(' ou ')}.`;
-            }
-        }
-
-        function setBalanceState(elId, count) {
-            const el = document.getElementById(elId);
-            el.querySelector('.status-text').textContent = `${count} recette${count > 1 ? 's' : ''}`;
-            if (count > 0) {
-                el.classList.add('border-sage-400', 'bg-sage-50/40');
-                el.classList.remove('border-stone-200');
-            } else {
-                el.classList.remove('border-sage-400', 'bg-sage-50/40');
-                el.classList.add('border-stone-200');
-            }
-        }
-
-        // --- 9. LISTE DE COURSES PAR MAGASIN ---
-        function computeAggregatedGroceries() {
-            const map = new Map();
-
-            state.menu.forEach(menuItem => {
-                const rec = state.recipes.find(r => r.id === menuItem.recipeId);
-                if (!rec) return;
-                const ratio = menuItem.portions / (rec.portions || 1);
-
-                rec.ingredients.forEach(ing => {
-                    const store = ing.store || state.stores[0] || 'Autre';
-                    const key = `${ing.name.toLowerCase().trim()}|${ing.unit.toLowerCase().trim()}|${store.toLowerCase().trim()}`;
-                    if (map.has(key)) {
-                        const existing = map.get(key);
-                        existing.qty += ing.qty * ratio;
-                        existing.price += ing.price * ratio;
-                    } else {
-                        map.set(key, {
-                            key,
-                            name: ing.name,
-                            qty: ing.qty * ratio,
-                            unit: ing.unit,
-                            price: ing.price * ratio,
-                            store,
-                            checked: !!state.checkedItems[key],
-                            isExtra: false
-                        });
-                    }
-                });
+            document.getElementById('menuBudgetPreview').textContent = `Budget total estimé : ${formatPrice(budget)}`;
+            ['proteines', 'legumes', 'feculents'].forEach(k => {
+                const el = document.getElementById(`balance-${k}`);
+                el.querySelector('.status-text').textContent = `${counts[k]} recette(s)`;
+                el.classList.toggle('border-sage-500', counts[k] > 0);
             });
+            const missing = [];
+            if (!counts.proteines) missing.push('protéines');
+            if (!counts.legumes) missing.push('légumes/fruits');
+            if (!counts.feculents) missing.push('féculents');
+            document.getElementById('balanceAdvice').textContent = missing.length
+                ? `💡 Pense à ajouter : ${missing.join(', ')}.`
+                : '✅ Ton menu couvre protéines, légumes/fruits et féculents !';
 
-            state.extraGroceries.forEach(extra => {
-                const key = 'extra-' + extra.id;
-                map.set(key, {
-                    key,
-                    extraId: extra.id,
-                    name: extra.name,
-                    qty: 1,
-                    unit: 'article',
-                    price: parseFloat(extra.price) || 0,
-                    store: extra.store || state.stores[0] || 'Autre',
-                    checked: !!extra.checked,
-                    isExtra: true
-                });
-            });
-
-            return Array.from(map.values());
-        }
-
-        function renderGroceries() {
-            const allItems = computeAggregatedGroceries();
-            const totalAll = allItems.reduce((s, i) => s + i.price, 0);
-            const remainingAll = allItems.filter(i => !i.checked).reduce((s, i) => s + i.price, 0);
-
-            document.getElementById('totalEstimated').textContent = formatEuro(totalAll);
-            document.getElementById('remainingToPay').textContent = formatEuro(remainingAll);
-            updateBadges();
-
-            // Barre de filtres par magasin avec sous-totaux
-            const filterBar = document.getElementById('groceryStoreFilterBar');
-            const filterOptions = ['Tous', ...state.stores];
-            filterBar.innerHTML = filterOptions.map(store => {
-                const storeItems = store === 'Tous' ? allItems : allItems.filter(i => i.store === store);
-                const storeSubtotal = storeItems.reduce((s, i) => s + i.price, 0);
-                const isSelected = currentGroceryStoreFilter === store;
-
+            chkContainer.innerHTML = state.recipes.map(r => {
+                const checked = state.menu.some(m => m.recipeId === r.id);
                 return `
-                <button onclick="setGroceryStoreFilter('${store.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5 cursor-pointer ${isSelected ? 'bg-sage-600 text-white font-semibold shadow-xs' : 'bg-cream hover:bg-stone-100 text-charcoal border border-stone-200'}">
-                    <span>${store === 'Tous' ? '🛒 Tous' : '🏪 ' + store}</span>
-                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-sage-50 text-sage-700'}">${formatEuro(storeSubtotal)}</span>
-                </button>`;
+                    <label class="flex items-center justify-between p-3 rounded-xl border ${checked ? 'bg-sage-50 border-sage-200' : 'bg-cream border-stone-200/70'} cursor-pointer text-xs">
+                        <span class="flex items-center gap-2 font-medium">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMenuRecipe('${r.id}')">
+                            ${r.name}
+                        </span>
+                        <span class="font-bold text-stone-600">${formatPrice(getRecipeTotalPrice(r))}</span>
+                    </label>
+                `;
             }).join('');
+        }
+
+        // [MODIFIÉ] Agrégation de la liste de courses : menu + calendrier de la semaine + extras
+        function buildGroceryItems() {
+            const map = new Map();
+            const addIng = (ing, factor) => {
+                const store = ing.store || state.stores[0] || 'Autre';
+                const key = `${ing.name.toLowerCase().trim()}__${ing.unit.toLowerCase().trim()}__${store}`;
+                const qty = (Number(ing.qty) || 1) * factor;
+                const price = (Number(ing.price) || 0) * factor;
+                if (map.has(key)) {
+                    const prev = map.get(key);
+                    prev.qty += qty;
+                    prev.price += price;
+                } else {
+                    map.set(key, { key, name: ing.name, unit: ing.unit, store, qty, price, isExtra: false });
+                }
+            };
+
+            state.menu.forEach(item => {
+                const r = state.recipes.find(x => x.id === item.recipeId);
+                if (!r) return;
+                const factor = item.portions / (r.portions || 1);
+                (r.ingredients || []).forEach(i => addIng(i, factor));
+            });
+
+            DAYS_OF_WEEK.forEach(day => {
+                MEAL_SLOTS.forEach(slot => {
+                    const entry = state.calendar[day] && state.calendar[day][slot];
+                    if (!entry || !entry.recipeId || entry.isLeftover) return;
+                    const r = state.recipes.find(x => x.id === entry.recipeId);
+                    if (r) (r.ingredients || []).forEach(i => addIng(i, 1));
+                });
+            });
+
+            const list = [...map.values()];
+            state.extraGroceries.forEach(ex => {
+                list.push({
+                    key: `extra_${ex.id}`,
+                    id: ex.id,
+                    name: ex.name,
+                    unit: '',
+                    store: ex.store || state.stores[0] || 'Autre',
+                    qty: 1,
+                    price: Number(ex.price) || 0,
+                    isExtra: true,
+                    checked: !!ex.checked
+                });
+            });
+
+            return list.map(item => ({
+                ...item,
+                checked: item.isExtra ? !!item.checked : !!state.checkedItems[item.key]
+            }));
+        }
+
+        function renderGroceriesTab() {
+            const selectExtra = document.getElementById('extraStore');
+            selectExtra.innerHTML = state.stores.map(s => `<option value="${s}">${s}</option>`).join('');
+
+            const allItems = buildGroceryItems();
+            const totalEst = allItems.reduce((s, i) => s + i.price, 0);
+            const remaining = allItems.filter(i => !i.checked).reduce((s, i) => s + i.price, 0);
+
+            document.getElementById('totalEstimated').textContent = formatPrice(totalEst);
+            document.getElementById('remainingToPay').textContent = formatPrice(remaining);
+
+            const filterBar = document.getElementById('groceryStoreFilterBar');
+            const storeTotals = {};
+            allItems.forEach(i => { storeTotals[i.store] = (storeTotals[i.store] || 0) + i.price; });
+
+            filterBar.innerHTML = ['Tous', ...state.stores].map(st => {
+                const sub = st === 'Tous' ? totalEst : (storeTotals[st] || 0);
+                const active = currentGroceryStoreFilter === st;
+                return `<button onclick="currentGroceryStoreFilter='${st.replace(/'/g, "\\'")}';renderGroceriesTab()" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${active ? 'bg-sage-500 text-white' : 'bg-cream text-stone-700 border border-stone-200'}">${st === 'Tous' ? 'Tous' : st} (${formatPrice(sub)})</button>`;
+            }).join('');
+
+            const visible = currentGroceryStoreFilter === 'Tous' ? allItems : allItems.filter(i => i.store === currentGroceryStoreFilter);
+            const grouped = {};
+            visible.forEach(i => {
+                if (!grouped[i.store]) grouped[i.store] = [];
+                grouped[i.store].push(i);
+            });
 
             const container = document.getElementById('groceryListContainer');
-            const displayedItems = currentGroceryStoreFilter === 'Tous'
-                ? allItems
-                : allItems.filter(i => i.store === currentGroceryStoreFilter);
-
-            if (displayedItems.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-stone-200">
-                        <p class="text-sm text-stone-500">Aucun article à afficher pour cette sélection.</p>
-                    </div>`;
-                return;
-            }
-
-            const storesToRender = currentGroceryStoreFilter === 'Tous'
-                ? [...new Set(displayedItems.map(i => i.store))]
-                : [currentGroceryStoreFilter];
-
-            container.innerHTML = storesToRender.map(store => {
-                const itemsInStore = displayedItems.filter(i => i.store === store);
-                if (itemsInStore.length === 0) return '';
-
-                const subtotal = itemsInStore.reduce((s, i) => s + i.price, 0);
-                const remainingStore = itemsInStore.filter(i => !i.checked).reduce((s, i) => s + i.price, 0);
-
+            container.innerHTML = Object.entries(grouped).map(([store, items]) => {
+                const sub = items.reduce((s, x) => s + x.price, 0);
                 return `
-                <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs overflow-hidden">
-                    <div class="bg-sage-50/80 px-4 py-3 border-b border-stone-200/70 flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-sm font-bold text-sage-700 flex items-center gap-2">
-                            <span>🏪</span> ${store}
-                            <span class="text-xs font-normal text-stone-500">(${itemsInStore.length} article${itemsInStore.length > 1 ? 's' : ''})</span>
-                        </h3>
-                        <div class="text-xs font-semibold text-sage-700">
-                            Sous-total : <strong>${formatEuro(subtotal)}</strong>
-                            ${remainingStore !== subtotal ? `<span class="text-stone-500 font-normal ml-1">(reste ${formatEuro(remainingStore)})</span>` : ''}
+                    <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
+                        <div class="bg-amber-50/70 px-4 py-2.5 border-b border-amber-100 flex items-center justify-between">
+                            <span class="font-bold text-sm text-amber-900">🏪 ${store}</span>
+                            <span class="text-xs font-bold text-amber-900">Sous-total : ${formatPrice(sub)}</span>
                         </div>
-                    </div>
-
-                    <ul class="divide-y divide-stone-100">
-                        ${itemsInStore.map(item => {
-                            const displayQty = Number.isInteger(item.qty) ? item.qty : item.qty.toFixed(1).replace('.0', '');
-                            return `
-                            <li class="px-4 py-3 flex items-center justify-between gap-3 hover:bg-cream/60 transition">
-                                <label class="flex items-center gap-3 flex-1 cursor-pointer select-none">
-                                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleGroceryCheck('${item.key.replace(/'/g, "\\'")}', ${item.isExtra}, '${item.extraId || ''}')" class="w-5 h-5 rounded-md accent-sage-500 cursor-pointer">
-                                    <div class="${item.checked ? 'line-through text-stone-400' : 'text-charcoal'}">
-                                        <span class="text-sm font-medium">${item.name}</span>
-                                        ${!item.isExtra ? `<span class="text-xs text-stone-500 ml-1.5">(${displayQty} ${item.unit})</span>` : '<span class="text-[11px] bg-stone-100 text-stone-500 px-1.5 py-0.5 rounded ml-1.5">Ajouté</span>'}
+                        <ul class="divide-y divide-stone-100">
+                            ${items.map(item => `
+                                <li class="px-4 py-3 flex items-center justify-between gap-3 text-sm ${item.checked ? 'opacity-50 line-through' : ''}">
+                                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                        <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleGroceryItem('${item.key.replace(/'/g, "\\'")}', ${item.isExtra}, '${item.id || ''}')">
+                                        <span><strong>${item.name}</strong> ${item.unit ? `<span class="text-xs text-stone-400">(${Number(item.qty.toFixed(2))} ${item.unit})</span>` : ''}</span>
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-semibold">${formatPrice(item.price)}</span>
+                                        ${item.isExtra ? `<button onclick="removeExtraGrocery('${item.id}')" class="text-xs text-stone-400 hover:text-terracotta-500 cursor-pointer">✕</button>` : ''}
                                     </div>
-                                </label>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-sm font-semibold ${item.checked ? 'text-stone-400' : 'text-charcoal'}">${formatEuro(item.price)}</span>
-                                    ${item.isExtra ? `<button onclick="removeExtraGrocery('${item.extraId}')" class="text-stone-400 hover:text-red-500 text-xs px-1 cursor-pointer" title="Supprimer">✕</button>` : ''}
-                                </div>
-                            </li>`;
-                        }).join('')}
-                    </ul>
-                </div>`;
-            }).join('');
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+            }).join('') || `<p class="text-center text-stone-400 py-8">Aucun article dans la liste de courses.</p>`;
         }
 
-        function setGroceryStoreFilter(store) {
-            currentGroceryStoreFilter = store;
-            renderGroceries();
-        }
-
-        function toggleGroceryCheck(key, isExtra, extraId) {
+        function toggleGroceryItem(key, isExtra, id) {
             if (isExtra) {
-                const extra = state.extraGroceries.find(e => e.id === extraId);
-                if (extra) extra.checked = !extra.checked;
+                const ex = state.extraGroceries.find(x => x.id === id);
+                if (ex) ex.checked = !ex.checked;
             } else {
                 state.checkedItems[key] = !state.checkedItems[key];
             }
             saveState();
-            renderGroceries();
+            renderGroceriesTab();
         }
 
         function addExtraGrocery(e) {
             e.preventDefault();
-            const name = document.getElementById('extraName').value.trim();
-            const store = document.getElementById('extraStore').value;
-            const price = parseFloat(document.getElementById('extraPrice').value) || 0;
-            if (!name) return;
-
             state.extraGroceries.push({
-                id: Date.now().toString(),
-                name,
-                store,
-                price,
+                id: 'ex-' + Date.now(),
+                name: document.getElementById('extraName').value.trim(),
+                store: document.getElementById('extraStore').value,
+                price: Number(document.getElementById('extraPrice').value) || 0,
                 checked: false
             });
             document.getElementById('extraName').value = '';
             document.getElementById('extraPrice').value = '';
             saveState();
-            renderGroceries();
-            showToast('Article ajouté à la liste');
+            renderGroceriesTab();
         }
 
         function removeExtraGrocery(id) {
-            state.extraGroceries = state.extraGroceries.filter(e => e.id !== id);
+            state.extraGroceries = state.extraGroceries.filter(x => x.id !== id);
             saveState();
-            renderGroceries();
+            renderGroceriesTab();
         }
 
         function resetCheckedGroceries() {
             state.checkedItems = {};
-            state.extraGroceries.forEach(e => e.checked = false);
+            state.extraGroceries.forEach(x => x.checked = false);
             saveState();
-            renderGroceries();
-            showToast('Cases décochées');
+            renderGroceriesTab();
         }
 
         function copyGroceryList() {
-            const items = computeAggregatedGroceries().filter(i => {
-                const matchStore = currentGroceryStoreFilter === 'Tous' || i.store === currentGroceryStoreFilter;
-                return matchStore && !i.checked;
-            });
-
-            if (items.length === 0) {
-                showToast('Aucun article non coché à copier', 'ℹ️');
-                return;
-            }
-
-            const lines = [`🛒 LISTE DE COURSES (${currentGroceryStoreFilter}) :`];
-            const stores = [...new Set(items.map(i => i.store))];
-            stores.forEach(st => {
-                const group = items.filter(i => i.store === st);
-                const sub = group.reduce((s, i) => s + i.price, 0);
-                lines.push(`\n🏪 ${st} (${formatEuro(sub)}) :`);
-                group.forEach(i => {
-                    const q = Number.isInteger(i.qty) ? i.qty : i.qty.toFixed(1);
-                    lines.push(`- ${i.name} (${q} ${i.unit}) : ${formatEuro(i.price)}`);
-                });
-            });
-
-            const total = items.reduce((s, i) => s + i.price, 0);
-            lines.push(`\n💶 Total restant : ${formatEuro(total)}`);
-
-            const textarea = document.createElement('textarea');
-            textarea.value = lines.join('\n');
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
+            const text = buildGroceryItems().filter(i => !i.checked).map(i => `- [${i.store}] ${i.name} (${formatPrice(i.price)})`).join('\n');
+            navigator.clipboard.writeText(text || 'Liste vide');
             showToast('Liste copiée !', '📋');
         }
 
-        // --- 10. EXPORT / IMPORT JSON ---
-        function exportData() {
-            const json = JSON.stringify(state, null, 2);
-            const blob = new Blob([json], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            const date = new Date().toISOString().slice(0, 10);
-            a.href = url;
-            a.download = `mes-recettes-eco-${date}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Sauvegarde .json exportée !', '💾');
+        // Magasins
+        function openStoresModal() {
+            renderStoresModal();
+            document.getElementById('storesModal').classList.remove('hidden');
+        }
+        function closeStoresModal() {
+            document.getElementById('storesModal').classList.add('hidden');
+        }
+        function renderStoresModal() {
+            document.getElementById('storesManageList').innerHTML = state.stores.map(s => `
+                <li class="py-2 flex items-center justify-between text-sm">
+                    <span>🏪 ${s}</span>
+                    ${state.stores.length > 1 ? `<button onclick="deleteStore('${s.replace(/'/g, "\\'")}')" class="text-xs text-terracotta-500 cursor-pointer">Supprimer</button>` : ''}
+                </li>
+            `).join('');
+        }
+        function addNewStore(e) {
+            e.preventDefault();
+            const val = document.getElementById('newStoreInput').value.trim();
+            if (val && !state.stores.includes(val)) {
+                state.stores.push(val);
+                document.getElementById('newStoreInput').value = '';
+                saveState();
+                renderStoresModal();
+                renderRecipes();
+            }
+        }
+        function deleteStore(name) {
+            if (state.stores.length <= 1) return;
+            state.stores = state.stores.filter(s => s !== name);
+            const fallback = state.stores[0];
+            state.recipes.forEach(r => (r.ingredients || []).forEach(i => { if (i.store === name) i.store = fallback; }));
+            saveState();
+            renderStoresModal();
+            renderRecipes();
         }
 
-        function importData(event) {
-            const file = event.target.files[0];
+        // Export / Import JSON
+        function exportData() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'mes-recettes-calendrier.json';
+            a.click();
+        }
+        function importData(e) {
+            const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = ev => {
                 try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (parsed && Array.isArray(parsed.recipes)) {
-                        state = {
-                            stores: Array.isArray(parsed.stores) && parsed.stores.length ? parsed.stores : [...DEFAULT_STORES],
-                            recipes: parsed.recipes,
-                            menu: Array.isArray(parsed.menu) ? parsed.menu : [],
-                            checkedItems: parsed.checkedItems || {},
-                            extraGroceries: Array.isArray(parsed.extraGroceries) ? parsed.extraGroceries : []
-                        };
-                        currentRecipeStoreFilter = 'Tous';
-                        currentGroceryStoreFilter = 'Tous';
+                    const p = JSON.parse(ev.target.result);
+                    if (p.recipes) {
+                        state = { ...state, ...p, calendar: p.calendar ? { ...createEmptyCalendar(), ...p.calendar } : createEmptyCalendar() };
                         saveState();
-                        renderRecipeStoreFilters();
                         renderRecipes();
-                        renderMenu();
-                        renderGroceries();
-                        showToast('Données importées avec succès !', '🎉');
-                    } else {
-                        showToast('Fichier JSON non reconnu', '⚠️');
+                        showToast('Sauvegarde importée !');
                     }
-                } catch (err) {
-                    showToast('Erreur de lecture du fichier', '⚠️');
-                }
+                } catch (err) { showToast('Fichier invalide', '⚠️'); }
             };
             reader.readAsText(file);
-            event.target.value = '';
         }
 
-        // --- INITIALISATION ---
-        window.onload = function() {
-            loadState();
-            renderRecipeStoreFilters();
-            renderRecipes();
-            updateBadges();
-        };
+        function updateBadges() {
+            document.getElementById('badge-recipes').textContent = state.recipes.length;
+            document.getElementById('badge-menu').textContent = state.menu.length;
+            document.getElementById('badge-groceries').textContent = buildGroceryItems().length;
+            document.getElementById('headerStoreCount').textContent = state.stores.length;
+            let calCount = 0;
+            DAYS_OF_WEEK.forEach(d => MEAL_SLOTS.forEach(s => { if (state.calendar[d]?.[s]?.recipeId) calCount++; }));
+            document.getElementById('badge-calendar').textContent = calCount;
+        }
+
+        loadState();
+        renderRecipes();
     </script>
 </body>
 </html>
