@@ -132,6 +132,28 @@
             </div>
         </section>
 
+        <!-- [AJOUTÉ] ONGLET CALENDRIER DES REPAS DE LA SEMAINE -->
+        <section id="view-calendar" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-xs border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-charcoal">Calendrier des repas (Lundi → Dimanche)</h2>
+                    <p class="text-sm text-stone-500">Choisis tes repas par créneau. Les ingrédients s'ajoutent automatiquement à ta liste de courses.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="autoFillWeekCalendar()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-4 py-2.5 rounded-xl text-sm shadow-xs transition cursor-pointer">
+                        ✨ Remplir la semaine
+                    </button>
+                    <button onclick="clearWeekCalendar()" class="px-3.5 py-2.5 rounded-xl text-xs font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition cursor-pointer">
+                        Vider la semaine
+                    </button>
+                </div>
+            </div>
+
+            <div id="weekCalendarGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <section id="view-menu" class="hidden space-y-6">
+
         <!-- ========================================================== -->
         <!-- ONGLET 2 : MENU & ÉQUILIBRE                                  -->
         <!-- ========================================================== -->
